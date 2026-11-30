@@ -1,10 +1,18 @@
 test_that("validate_args rejects invalid endpoints with endpoint error", {
   expect_error(
-    search_pv('{"patent_id":"5116621"}', endpoint = "patents"),
+    search_pv(
+      '{"patent_id":"5116621"}',
+      fields = "patent_id",
+      endpoint = "patents"
+    ),
     "endpoint must be one of the following"
   )
   expect_error(
-    search_pv('{"patent_id":"5116621"}', endpoint = "not_an_endpoint"),
+    search_pv('{"patent_id":"5116621"}', endpoint = character(0)),
+    "endpoint must be one of the following"
+  )
+  expect_error(
+    search_pv('{"patent_id":"5116621"}', endpoint = NULL),
     "endpoint must be one of the following"
   )
 })
